@@ -4,5 +4,5 @@ RUN apt-get update && apt-get install -y git unzip libzip-dev libpq-dev libonig-
     && docker-php-ext-install pdo pdo_mysql pdo_pgsql zip mbstring bcmath xml
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY . .
-RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs --no-scripts
 CMD php artisan serve --host=0.0.0.0 --port=$PORT
