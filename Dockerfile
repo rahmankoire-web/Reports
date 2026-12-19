@@ -1,6 +1,7 @@
 FROM php:8.2-cli
 WORKDIR /app
-RUN apt-get update && apt-get install -y git unzip libzip-dev && docker-php-ext-install pdo pdo_mysql pdo_pgsql zip mbstring bcmath
+RUN apt-get update && apt-get install -y git unzip libzip-dev libpq-dev libonig-dev libxml2-dev \
+    && docker-php-ext-install pdo pdo_mysql pdo_pgsql zip mbstring bcmath xml
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
