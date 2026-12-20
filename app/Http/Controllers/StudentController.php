@@ -20,12 +20,12 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'name' => 'required',
             'class' => 'required',
             'marks' => 'required|numeric',
         ]);
-        Student::create($request->all());
+        Student::create($data);
         return redirect('/students')->with('success', 'Student added!');
     }
 
@@ -41,7 +41,12 @@ class StudentController extends Controller
 
     public function update(Request $request, Student $student)
     {
-        $student->update($request->all());
+        $data = $request->validate([
+            'name' => 'required',
+            'class' => 'required',
+            'marks' => 'required|numeric',
+        ]);
+        $student->update($data);
         return redirect('/students')->with('success', 'Updated!');
     }
 
