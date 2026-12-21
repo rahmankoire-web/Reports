@@ -8,21 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('classes', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('stream')->nullable();
-            $table->string('academic_year')->nullable();
-            $table->unsignedTinyInteger('level');
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
-
-            $table->unique(['name', 'stream']);
-        });
+        if (!Schema::hasTable('classes')) {
+            Schema::create('classes', function (Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('stream')->nullable();
+                $table->string('academic_year')->nullable();
+                $table->unsignedInteger('level');
+                $table->boolean('is_active')->default(true);
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('classes');
+        // Preserve the classes table.
     }
 };
