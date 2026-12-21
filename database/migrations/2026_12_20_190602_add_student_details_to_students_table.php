@@ -1,33 +1,46 @@
 <?php
 
-use Illuminate\\Database\\Migrations\\Migration;
-use Illuminate\\Database\\Schema\\Blueprint;
-use Illuminate\\Support\\Facades\\Schema;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        $columns = [
-            'admission_no' => fn($table) => $table->string('admission_no')->nullable()->unique(),
-            'date_of_birth' => fn($table) => $table->date('date_of_birth')->nullable(),
-            'gender' => fn($table) => $table->string('gender')->nullable(),
-            'address' => fn($table) => $table->text('address')->nullable(),
-            'parent_name' => fn($table) => $table->string('parent_name')->nullable(),
-            'parent_phone' => fn($table) => $table->string('parent_phone')->nullable(),
-        ];
-
-        foreach ($columns as $name => $definition) {
-            if (!Schema::hasColumn('students', $name)) {
-                Schema::table('students', function (Blueprint $table) use ($definition) {
-                    $definition($table);
-                });
+        Schema::table('students', function (Blueprint $table) {
+            if (!Schema::hasColumn('students', 'date_of_birth')) {
+                $table->date('date_of_birth')->nullable();
             }
-        }
+
+            if (!Schema::hasColumn('students', 'gender')) {
+                $table->string('gender')->nullable();
+            }
+
+            if (!Schema::hasColumn('students', 'address')) {
+                $table->text('address')->nullable();
+            }
+
+            if (!Schema::hasColumn('students', 'guardian_name')) {
+                $table->string('guardian_name')->nullable();
+            }
+
+            if (!Schema::hasColumn('students', 'guardian_phone')) {
+                $table->string('guardian_phone')->nullable();
+            }
+        });
     }
 
     public function down(): void
     {
-        // Preserve existing student data.
+        Schema::table('students', function (Blueprint $table) {
+            $table->dropColumn([
+                'date_of_birth',
+                'gender',
+                'address',
+                'guardian_name',
+                'guardian_phone',
+            ]);
+        });
     }
 };
