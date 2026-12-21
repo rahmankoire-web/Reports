@@ -20,3 +20,4 @@ Route::get('/', function () {
                 });
 
                 Route::resource('students', StudentController::class);
+Route::get('/headteacher/dashboard', [App\Http\Controllers\HeadTeacherController::class, 'dashboard'])->name('headteacher.dashboard');
