@@ -21,3 +21,9 @@ Route::get('/', function () {
 
                 Route::resource('students', StudentController::class);
 Route::get('/headteacher/dashboard', [App\Http\Controllers\HeadTeacherController::class, 'dashboard'])->name('headteacher.dashboard');
+
+use App\Http\Controllers\PortalController;
+Route::get('/portal',[PortalController::class,'index']);
+Route::post('/portal/student',[PortalController::class,'store']);
+Route::post('/portal/attachment',[PortalController::class,'attachment']);
+Route::get('/portal/report/{id}',[PortalController::class,'report']);
