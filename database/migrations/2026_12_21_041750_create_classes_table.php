@@ -14,7 +14,7 @@ return new class extends Migration
                 $table->string('name');
                 $table->string('stream')->nullable();
                 $table->string('academic_year')->nullable();
-                $table->unsignedInteger('level');
+                $table->integer('level');
                 $table->boolean('is_active')->default(true);
                 $table->timestamps();
             });
@@ -23,6 +23,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Preserve the classes table.
+        // Preserve existing school data.
     }
 };
