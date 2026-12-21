@@ -20,7 +20,7 @@ header{background:#fff;padding:16px 20px;display:flex;justify-content:space-betw
 footer{text-align:center;padding:20px;color:#94a3b8;font-size:13px}
 </style></head>
 <body>
-<header><div class="logo">🎓 School <span>Reports</span></div><div><a class="btn-login" href="/login">Login</a><a class="btn-register" href="/register">Register</a></div></header>
+<header><div class="logo">🎓 School <span>Reports</span></div><div><a class="btn-login" href="/login">Login</a><a class="btn-register" href="/register">Register</a> <a class="btn-login" href="/dashboard">Dashboard</a></div></header>
 <div class="hero"><p style="background:rgba(255,255,255,.2);display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px">✨ For Schools • Teachers • Head Teachers</p><h1>School Reports<br>Made Simple & Beautiful</h1><p>Manage students, teachers, marks and reports all in one place - fast, easy and on your phone.</p><a class="btn-login" href="/login">Login →</a><a class="btn-register" href="/register">Get Started Free</a></div>
 <div class="section"><div class="cards"><div class="card"><div style="font-size:32px">👩‍🎓</div><h3>Students</h3><p>Add, view & manage all students easily</p></div><div class="card"><div style="font-size:32px">👨‍🏫</div><h3>Teachers</h3><p>Manage teachers and their classes</p></div><div class="card"><div style="font-size:32px">📊</div><h3>Reports</h3><p>Generate report cards in seconds</p></div></div></div>
 <div class="features"><h2>Why Schools Love It</h2><span class="pill">✅ Easy to Use</span><span class="pill">📱 Works on Phone</span><span class="pill">⚡ Fast Reports</span><span class="pill">🔒 Secure Login</span><br><br><a class="btn-register" href="/login" style="display:inline-block">Login to Dashboard →</a></div>
